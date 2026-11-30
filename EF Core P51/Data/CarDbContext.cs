@@ -20,12 +20,13 @@ namespace EF_Core_P51.Data
     public class CarDbContext : DbContext   
     {
         public DbSet<Car> Cars { get; set; } // властивість для роботи з списком машин
+
         override protected void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             // налаштування підключення до бази даних
-            optionsBuilder.UseSqlServer(@"Server=(localdb)\mssqllocaldb;Database=EFCarDbP51;Trusted_Connection=True;")
+            optionsBuilder.UseSqlServer(@"Server=(localdb)\mssqllocaldb;Database=EFCarDbP51;Trusted_Connection=True;");
             .LogTo(Console.WriteLine, Microsoft.Extensions.Logging.LogLevel.Information)//; // Логування SQL-запитів у консоль
-                                   .EnableSensitiveDataLogging();// Дозволяє логувати чутливі дані (наприклад, значення параметрів) у SQL-запитах
+            //                     .EnableSensitiveDataLogging();// Дозволяє логувати чутливі дані (наприклад, значення параметрів) у SQL-запитах
         }
     }
 }

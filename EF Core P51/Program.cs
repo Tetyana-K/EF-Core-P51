@@ -2,6 +2,7 @@
 using EF_Core_P51.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
+using System.Drawing;
 
 Console.WriteLine("EF Core Introduction");
 
@@ -10,6 +11,7 @@ using var db = new CarDbContext(); // створення екземпляру к
 db.Database.EnsureDeleted(); // видалення бази даних, якщо вона існує (для чистого старту при кожному запуску програми)
 db.Database.EnsureCreated(); // створення бази даних, якщо вона ще не існує
 
+//if(!db.Cars.Any())
 Car car1 = new()
 {
     Brand = "Audi",
@@ -31,13 +33,29 @@ Car car1 = new()
 //    Color = "Gray"
 //};
 
-db.Cars.Add(car1);
+db.Cars.Add(car1);// додавання нового авто до контексту бази даних, але зміни ще не збережені в базі даних
 
 //db.Cars.AddRange(car2, car3);
-
-AddCar(car1, db); // додавання нового авто до контексту бази даних, але зміни ще не збережені в базі даних
 db.SaveChanges(); // збереження змін у базі даних
 
+
+Car car4 = new()
+{
+    Brand = "Honda",
+    Year = 2021,
+    Color = "Red"
+};
+
+AddCar(car4, db);
+
+Car car5 = new Car()
+{
+    Brand = "BMW",
+    Year = 2023,
+    Color = "Black"
+};
+
+db
 //foreach (var c in db.Cars)
 //{
 //    Console.WriteLine($"{c.Brand, 10} {c.Year, 7} {c.Color, 10}");
@@ -80,6 +98,7 @@ void ShowAllCars(CarDbContext db)
 void UpdateCarYear(string brand, int newYear, CarDbContext db)
 {
     Car? car = db.Cars.FirstOrDefault(x => x.Brand == brand);
+
     if (car is null)
     {
         Console.WriteLine($">>>>> Update : car '{brand}' not found");
@@ -112,7 +131,5 @@ void DeleteCar(string brand, CarDbContext db)
     db.SaveChanges(); // зміни збереженя
     Console.WriteLine($">>>>>>>>>> Car '{brand}' is deleted");
     Console.WriteLine($">>>>>>>>>> TEST state of car:  {db.Entry(car).State}");
-
-
 }
 

@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="EF Core P51/EF Core P51.csproj" />
+  <Project Path="01-Intro/01-Intro.csproj" />
+  <Project Path="02-Migrations/02-Migrations.csproj" />
+  <Project Path="ConsoleApp2/02- Class work (country).csproj" />
+  <Project Path="One-To-Many/One-To-Many.csproj" />
 </Solution>
