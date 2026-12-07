@@ -1,6 +1,14 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Many-to-many/Many-to-many.csproj" />
+  </Folder>
+  <Project Path="../../../../../source/repos/EF Core P51/02-Migrations/02-Migrations.csproj" />
+  <Project Path="../../../../../source/repos/EF Core P51/03-Class work (Person Passport)/03-Class work (Person Passport).csproj" Id="87c99fee-fa40-40e8-ae2d-069949a3754c" />
+  <Project Path="../../../../../source/repos/EF Core P51/ConsoleApp2/02- Class work (country).csproj" />
+  <Project Path="../../../../../source/repos/EF Core P51/FluentApi/FluentApi.csproj" Id="c9d04d6e-2f2e-47ac-866d-f927f8d409e6" />
   <Project Path="01-Intro/01-Intro.csproj" />
-  <Project Path="02-Migrations/02-Migrations.csproj" />
-  <Project Path="ConsoleApp2/02- Class work (country).csproj" />
-  <Project Path="One-To-Many/One-To-Many.csproj" />
+  <Project Path="04-Class work One- to-Many/04-Class work One- to-Many.csproj" />
+  <Project Path="05-class work (many to many)/05-class work (many to many).csproj" Id="57324e82-7701-45cc-87ea-ccbeced65b3e" />
+  <Project Path="Many-to-many (third entity)/Many-to-many (third entity).csproj" Id="594fdad8-c5c4-429e-a1bb-f23d0811cb3f" />
+  <Project Path="Many-to-many/Many-to-many.csproj" />
 </Solution>

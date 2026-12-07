@@ -7,7 +7,7 @@ ShopContext db = new ShopContext();
 db.Database.Migrate(); // застосовуємо всі міграції до бази даних
 DbSeeder();
 
-AddCategory("Fruits"); // спробуємо додати категорію з назвою, яка вже існує, щоб перевірити унікальний індекс
+//AddCategory("Fruits"); // спробуємо додати категорію з назвою, яка вже існує, щоб перевірити унікальний індекс
 //ClearDatabase();
 
 //AddProductToCategory("Fruits", "Grapes", 75);
@@ -28,7 +28,7 @@ void ShowProducts()
     Console.WriteLine("\nProducts:");
     foreach (var p in products)
     {
-        Console.WriteLine($"Product: {p.Name}, Price: {p.Price}, Category: {p.Category?.Name}");
+        Console.WriteLine($"Product: {p.Name}, Price: {p.Price}, Category: {p.Category?.Name}, {p.TotalPrice}");
     }
 }
 void ShowCategoriesWithProducts()
@@ -86,14 +86,16 @@ void DbSeeder()
 
 void AddCategory(string name)
 {
+    Category category = new Category { Name = name };
     try
     {
-        db.Categories.Add(new Category { Name = name });
+        db.Categories.Add(category);
         db.SaveChanges();
     }
     catch (DbUpdateException ex)
     {
         Console.WriteLine($"Error adding category '{name}': {ex.Message}\n{ex.InnerException?.Message}");
+        db.Entry(category).State = EntityState.Detached;
     }
 }
 
