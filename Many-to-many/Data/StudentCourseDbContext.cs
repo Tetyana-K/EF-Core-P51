@@ -16,5 +16,15 @@ namespace Many_to_many.Data
             optionsBuilder.UseSqlServer(@"Server = (localdb)\mssqllocaldb; Database = StudentCourseDb; Trusted_Connection = True; TrustServerCertificate = True");
             base.OnConfiguring(optionsBuilder);
         }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+            
+            modelBuilder.Entity<Student>()
+                .HasMany(e => e.Courses)
+                .WithMany(e => e.Students)
+                .UsingEntity(e => e.ToTable("Enrollments")); // називаємо третю таблицю "Enrollments", яка буде містити зв'язки між студентами та курсами
+        }
     }
 }

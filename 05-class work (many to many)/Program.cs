@@ -52,11 +52,11 @@ void EnrollStudentInCourse(int studentId, int courseId)
     var c = student.Courses.FirstOrDefault(c => c.Id == courseId);
     if (c is not null)
     {
-        Console.WriteLine($"Student with ID {studentId} has enrolled in course {courseId} (earlier)");
+        Console.WriteLine($"Student with ID {studentId} has already enrolled in course {courseId}");
     }
     else
-    { // реєструємо студента на курс
-        student.Courses.Add(course); // для знайденого студента у його нав. властивість з курсами додажмо новий курс
+    {  // реєструємо студента на курс
+        student.Courses.Add(course); // для знайденого студента у його нав. властивість з курсами додаємо новий курс
         db.SaveChanges();
 
         Console.WriteLine($"Student with ID {studentId} has enrolled in course {courseId} succesfully!");

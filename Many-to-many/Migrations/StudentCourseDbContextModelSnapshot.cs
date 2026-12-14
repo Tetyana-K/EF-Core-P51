@@ -34,7 +34,7 @@ namespace Many_to_many.Migrations
 
                     b.HasIndex("StudentsId");
 
-                    b.ToTable("CourseStudent");
+                    b.ToTable("Enrollments", (string)null);
                 });
 
             modelBuilder.Entity("Many_to_many.Models.Course", b =>

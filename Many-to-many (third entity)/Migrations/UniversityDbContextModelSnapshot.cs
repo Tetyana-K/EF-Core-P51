@@ -32,9 +32,12 @@ namespace Many_to_many__third_entity_.Migrations
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(40)
-                        .HasColumnType("char(40)");
+                        .HasColumnType("nvarchar(40)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Title")
+                        .IsUnique();
 
                     b.ToTable("Projects");
                 });
@@ -59,7 +62,7 @@ namespace Many_to_many__third_entity_.Migrations
                     b.ToTable("Students");
                 });
 
-            modelBuilder.Entity("Many_to_many__third_entity_.StudentProject", b =>
+            modelBuilder.Entity("Many_to_many__third_entity_.Models.StudentProject", b =>
                 {
                     b.Property<int>("StudentId")
                         .HasColumnType("int");
@@ -80,16 +83,16 @@ namespace Many_to_many__third_entity_.Migrations
                     b.ToTable("StudentProjects");
                 });
 
-            modelBuilder.Entity("Many_to_many__third_entity_.StudentProject", b =>
+            modelBuilder.Entity("Many_to_many__third_entity_.Models.StudentProject", b =>
                 {
                     b.HasOne("Many_to_many__third_entity_.Models.Project", "Project")
-                        .WithMany()
+                        .WithMany("StudentProjects")
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Many_to_many__third_entity_.Models.Student", "Student")
-                        .WithMany()
+                        .WithMany("StudentProjects")
                         .HasForeignKey("StudentId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -97,6 +100,16 @@ namespace Many_to_many__third_entity_.Migrations
                     b.Navigation("Project");
 
                     b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("Many_to_many__third_entity_.Models.Project", b =>
+                {
+                    b.Navigation("StudentProjects");
+                });
+
+            modelBuilder.Entity("Many_to_many__third_entity_.Models.Student", b =>
+                {
+                    b.Navigation("StudentProjects");
                 });
 #pragma warning restore 612, 618
         }

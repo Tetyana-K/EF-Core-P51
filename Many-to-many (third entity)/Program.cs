@@ -8,6 +8,7 @@ using var db = new UniversityDbContext();
 db.Database.Migrate();
 
 DataSeeder.Seed(db);
+//return;
 
 //AddProject("Event Pulse");
 //AddStudent("Sergii", "CS12");
@@ -16,15 +17,15 @@ DataSeeder.Seed(db);
 //EnrollStudentInProject(6, 3, "Developer");
 //AddStudent("Julia", "CS12");
 
-EnrollStudentInProject(7, 2, "Tester");
+//EnrollStudentInProject(7, 2, "Tester");
 //PrintStudentsWithProjects();
 //UpdateGrade(7, 2, 97);
-UpdateGrade(6, 3, 91);
-UnenrollStudentFromProject(7, 2);
+//UpdateGrade(6, 3, 91);
+//UnenrollStudentFromProject(7, 2);
 PrintProjectsWithStudents();
 Console.WriteLine("_______________________");
-RemoveProject(3);
-PrintProjectsWithStudents();
+//RemoveProject(3);
+//PrintProjectsWithStudents();
 
 void PrintStudentsWithProjects()
 {

@@ -13,7 +13,7 @@ namespace Many_to_many__third_entity_.Models
         public int Id { get; set; }
         
         [StringLength(40)]
-        [Column(TypeName = "char(40)")]
+        //[Column(TypeName = "char(40)")]
         public string Title { get; set; }
 
         public ICollection<StudentProject> StudentProjects { get; set; } = new List<StudentProject>();

@@ -1,14 +1,24 @@
 <Solution>
+  <Folder Name="/Dapper/">
+    <Project Path="01-Dapper/01-Dapper.csproj" Id="cc052adb-00a7-4646-b5ce-96b788f7abe5" />
+    <Project Path="02_Dapper/02_Dapper.csproj" Id="24ea8d38-f069-467f-8455-f13533a681a1" />
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path="Many-to-many/Many-to-many.csproj" />
   </Folder>
-  <Project Path="../../../../../source/repos/EF Core P51/02-Migrations/02-Migrations.csproj" />
-  <Project Path="../../../../../source/repos/EF Core P51/03-Class work (Person Passport)/03-Class work (Person Passport).csproj" Id="87c99fee-fa40-40e8-ae2d-069949a3754c" />
-  <Project Path="../../../../../source/repos/EF Core P51/ConsoleApp2/02- Class work (country).csproj" />
-  <Project Path="../../../../../source/repos/EF Core P51/FluentApi/FluentApi.csproj" Id="c9d04d6e-2f2e-47ac-866d-f927f8d409e6" />
   <Project Path="01-Intro/01-Intro.csproj" />
+  <Project Path="02-Migrations/02-Migrations.csproj" />
+  <Project Path="03-Class work (Person Passport)/03-Class work (Person Passport).csproj" />
   <Project Path="04-Class work One- to-Many/04-Class work One- to-Many.csproj" />
   <Project Path="05-class work (many to many)/05-class work (many to many).csproj" Id="57324e82-7701-45cc-87ea-ccbeced65b3e" />
+  <Project Path="06-class work (Fluent api - Product)/06-class work (Fluent api - Product).csproj" Id="4fa983cb-8a97-4da8-9ed9-061ed943ded5" />
+  <Project Path="06-class work (m-mamy third entity)/06-class work (m-many third entity).csproj" Id="276b3ceb-db28-4888-9843-c364394d2cb8" />
+  <Project Path="07-class work (Dapper)/07-class work (Dapper).csproj" Id="06c51dfc-a734-4925-a885-15fba3ce959c" />
+  <Project Path="FluentApi (1-1)/FluentApi (1-1).csproj" Id="1595fe2c-bd2f-4ee6-8b9b-c6a601c047fd" />
+  <Project Path="Fluentapi(1-many)/Fluentapi(1-many).csproj" Id="89633d61-1457-41d7-9512-23c5a4c4c9c3" />
+  <Project Path="FluentApi/FluentApi.csproj" />
   <Project Path="Many-to-many (third entity)/Many-to-many (third entity).csproj" Id="594fdad8-c5c4-429e-a1bb-f23d0811cb3f" />
   <Project Path="Many-to-many/Many-to-many.csproj" />
+  <Project Path="One-To-Many/One-To-Many.csproj" />
+  <Project Path="WinFormsApp1/WinFormsApp1.csproj" Id="2ef171aa-769e-4e72-9ff8-87ce73d8d5e5" />
 </Solution>

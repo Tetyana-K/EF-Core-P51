@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Many_to_many__third_entity_.Migrations
 {
     [DbContext(typeof(UniversityDbContext))]
-    [Migration("20261207043617_AddStringLengthToProjectTitle")]
-    partial class AddStringLengthToProjectTitle
+    [Migration("20261209085047_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -39,6 +39,9 @@ namespace Many_to_many__third_entity_.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Title")
+                        .IsUnique();
+
                     b.ToTable("Projects");
                 });
 
@@ -62,7 +65,7 @@ namespace Many_to_many__third_entity_.Migrations
                     b.ToTable("Students");
                 });
 
-            modelBuilder.Entity("Many_to_many__third_entity_.StudentProject", b =>
+            modelBuilder.Entity("Many_to_many__third_entity_.Models.StudentProject", b =>
                 {
                     b.Property<int>("StudentId")
                         .HasColumnType("int");
@@ -83,16 +86,16 @@ namespace Many_to_many__third_entity_.Migrations
                     b.ToTable("StudentProjects");
                 });
 
-            modelBuilder.Entity("Many_to_many__third_entity_.StudentProject", b =>
+            modelBuilder.Entity("Many_to_many__third_entity_.Models.StudentProject", b =>
                 {
                     b.HasOne("Many_to_many__third_entity_.Models.Project", "Project")
-                        .WithMany()
+                        .WithMany("StudentProjects")
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Many_to_many__third_entity_.Models.Student", "Student")
-                        .WithMany()
+                        .WithMany("StudentProjects")
                         .HasForeignKey("StudentId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -100,6 +103,16 @@ namespace Many_to_many__third_entity_.Migrations
                     b.Navigation("Project");
 
                     b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("Many_to_many__third_entity_.Models.Project", b =>
+                {
+                    b.Navigation("StudentProjects");
+                });
+
+            modelBuilder.Entity("Many_to_many__third_entity_.Models.Student", b =>
+                {
+                    b.Navigation("StudentProjects");
                 });
 #pragma warning restore 612, 618
         }
